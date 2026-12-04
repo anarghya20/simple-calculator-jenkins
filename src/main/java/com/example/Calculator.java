@@ -1,11 +1,18 @@
+
 package com.example;
+
 public class Calculator {
-   public int add(int a, int b) {
+
+    public int add(int a, int b) {
         return a + b;
     }
 
     public int subtract(int a, int b) {
         return a - b;
+    }
+
+    public boolean isPositive(int number) {
+        return number > 0;
     }
 
     public static void main(String[] args) {
@@ -14,5 +21,6 @@ public class Calculator {
         System.out.println("--- Simple Calculator Execution ---");
         System.out.println("Addition (5 + 3): " + calculator.add(5, 3));
         System.out.println("Subtraction (5 - 3): " + calculator.subtract(5, 3));
-    }  
+        System.out.println("Is 5 positive? " + calculator.isPositive(5));
+    }
 }
