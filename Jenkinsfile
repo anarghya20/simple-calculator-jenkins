@@ -31,6 +31,14 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar'
+                }
+            }
+        }
+
         stage('Run Calculator') {
             steps {
                 bat 'java -cp target\\classes com.example.Calculator'
