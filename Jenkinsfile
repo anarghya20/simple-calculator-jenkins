@@ -2,24 +2,26 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven3'
+    }
+
     stages {
-        stage('SCM Synchronization') {
+        stage('Checkout') {
             steps {
-                echo 'Checking out project source code'
+                echo 'Getting source code from GitHub'
                 checkout scm
             }
         }
 
         stage('Maven Validation') {
             steps {
-                echo 'Validating Maven project'
                 bat 'mvn validate'
             }
         }
 
         stage('Build and Test') {
             steps {
-                echo 'Compiling and running JUnit tests'
                 bat 'mvn clean package'
             }
             post {
@@ -38,10 +40,10 @@ pipeline {
 
     post {
         success {
-            echo 'CI Pipeline completed successfully!'
+            echo 'SUCCESS: Jenkins CI Pipeline completed!'
         }
         failure {
-            echo 'CI Pipeline failed. Check the console output.'
+            echo 'FAILED: Check the console output.'
         }
     }
 }
